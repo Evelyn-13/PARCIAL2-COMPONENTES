@@ -1,0 +1,77 @@
+package com.example.viajes.ui.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.viajes.ui.screens.AddExpenseScreen
+import com.example.viajes.ui.screens.CategoriesScreen
+import com.example.viajes.ui.screens.CreateTripScreen
+import com.example.viajes.ui.screens.TripDetailScreen
+import com.example.viajes.ui.screens.TripListScreen
+import com.example.viajes.viewmodel.fvd
+
+object Routes {
+    const val TRIPS = "trips"
+    const val CREATE_TRIP = "create_trip"
+    const val TRIP_DETAIL = "trip/{tripId}"
+    const val ADD_EXPENSE = "add_expense/{tripId}"
+    const val CATEGORIES = "categories"
+
+    fun tripDetail(id: Int) = "trip/$id"
+    fun addExpense(id: Int) = "add_expense/$id"
+}
+
+@Composable
+fun AppNavigation(vm: fvd = viewModel()) {
+    val navController = rememberNavController()
+    val tripArg = listOf(navArgument("tripId") { type = NavType.IntType })
+
+    NavHost(navController = navController, startDestination = Routes.TRIPS) {
+
+        composable(Routes.TRIPS) {
+            TripListScreen(
+                vm = vm,
+                onTripClick = { navController.navigate(Routes.tripDetail(it)) },
+                onCreateTrip = { navController.navigate(Routes.CREATE_TRIP) },
+                onCategories = { navController.navigate(Routes.CATEGORIES) }
+            )
+        }
+
+        composable(Routes.CREATE_TRIP) {
+            CreateTripScreen(
+                vm = vm,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.TRIP_DETAIL, arguments = tripArg) { entry ->
+            val tripId = entry.arguments?.getInt("tripId") ?: 0
+            TripDetailScreen(
+                vm = vm,
+                tripId = tripId,
+                onBack = { navController.popBackStack() },
+                onAddExpense = { navController.navigate(Routes.addExpense(tripId)) }
+            )
+        }
+
+        composable(Routes.ADD_EXPENSE, arguments = tripArg) { entry ->
+            val tripId = entry.arguments?.getInt("tripId") ?: 0
+            AddExpenseScreen(
+                vm = vm,
+                tripId = tripId,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Routes.CATEGORIES) {
+            CategoriesScreen(
+                vm = vm,
+                onBack = { navController.popBackStack() }
+            )
+        }
+    }
+}
