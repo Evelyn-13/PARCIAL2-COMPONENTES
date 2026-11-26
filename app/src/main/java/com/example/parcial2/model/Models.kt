@@ -1,4 +1,4 @@
-package com.example.viajes.model
+package com.example.parcial2.model
 
 import java.time.LocalDate
 

@@ -1,4 +1,4 @@
-package com.example.viajes.ui.navigation
+package com.example.parcial2.ui.navigations
 
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -7,13 +7,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.example.viajes.ui.screens.AddExpenseScreen
-import com.example.viajes.ui.screens.CategoriesScreen
-import com.example.viajes.ui.screens.CreateTripScreen
-import com.example.viajes.ui.screens.TripDetailScreen
-import com.example.viajes.ui.screens.TripListScreen
-import com.example.viajes.viewmodel.fvd
-
+import com.example.parcial2.ui.screens.AddExpenseScreen
+import com.example.parcial2.ui.screens.CategoriesScreen
+import com.example.parcial2.ui.screens.CreateTripScreen
+import com.example.parcial2.ui.screens.TripDetailScreen
+import com.example.parcial2.viewmodel.TripViewModel
+import com.example.parcial2.ui.screens.TripListScreen
 object Routes {
     const val TRIPS = "trips"
     const val CREATE_TRIP = "create_trip"
@@ -26,7 +25,7 @@ object Routes {
 }
 
 @Composable
-fun AppNavigation(vm: fvd = viewModel()) {
+fun AppNavigation(vm: TripViewModel = viewModel()) {
     val navController = rememberNavController()
     val tripArg = listOf(navArgument("tripId") { type = NavType.IntType })
 

@@ -1,4 +1,4 @@
-package com.example.viajes.ui.screens
+package com.example.parcial2.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,11 +17,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.viajes.ui.components.AppTopBar
-import com.example.viajes.viewmodel.fvd
+import com.example.parcial2.ui.components.AppTopBar
+import com.example.parcial2.viewmodel.TripViewModel
 
 @Composable
-fun CreateTripScreen(vm: fvd, onBack: () -> Unit) {
+fun CreateTripScreen(vm: TripViewModel, onBack: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var destination by remember { mutableStateOf("") }
     var start by remember { mutableStateOf("") }

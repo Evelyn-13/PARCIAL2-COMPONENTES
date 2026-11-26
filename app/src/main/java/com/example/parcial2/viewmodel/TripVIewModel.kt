@@ -1,10 +1,10 @@
-package com.example.viajes.viewmodel
+package com.example.parcial2.viewmodel
 
 import androidx.compose.runtime.mutableStateListOf
 import androidx.lifecycle.ViewModel
-import com.example.viajes.model.Category
-import com.example.viajes.model.Expense
-import com.example.viajes.model.Trip
+import com.example.parcial2.model.Category
+import com.example.parcial2.model.Expense
+import com.example.parcial2.model.Trip
 import java.time.LocalDate
 
 class TripViewModel : ViewModel() {

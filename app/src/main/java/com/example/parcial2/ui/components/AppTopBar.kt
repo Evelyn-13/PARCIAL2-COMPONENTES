@@ -1,4 +1,4 @@
-package com.example.viajes.ui.components
+package com.example.parcial2.ui.components
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material.icons.Icons
